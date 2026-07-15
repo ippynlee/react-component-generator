@@ -6,3 +6,9 @@ export interface GeneratedComponent {
   code: string;
   createdAt: Date;
 }
+
+export interface ComponentHistory {
+  id: string;
+  prompt: string;
+  timestamp: number;
+}

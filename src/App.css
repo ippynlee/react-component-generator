@@ -798,4 +798,133 @@
     min-height: 240px;
     padding: 18px;
   }
+
+  .history-list {
+    grid-template-columns: 1fr;
+  }
+
+  .history-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-remove-history {
+    align-self: flex-start;
+  }
+}
+
+.history-panel {
+  margin: 0 0 28px 0;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: 0;
+  box-shadow:
+    4px 4px 0 rgba(45, 27, 15, 0.2),
+    -1px -1px 0 rgba(255, 255, 255, 0.5) inset;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.history-header h2 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.2rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+}
+
+.btn-clear-history {
+  padding: 8px 12px;
+  background: var(--danger);
+  color: white;
+  border: 2px solid var(--text);
+  border-radius: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 2px 2px 0 rgba(45, 27, 15, 0.2);
+}
+
+.btn-clear-history:hover {
+  background: #a61919;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 rgba(45, 27, 15, 0.25);
+}
+
+.btn-clear-history:active {
+  transform: translate(1px, 1px);
+}
+
+.history-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface-subtle);
+  border: 2px solid var(--line);
+  border-radius: 0;
+  transition: all 0.15s ease;
+}
+
+.history-item:hover {
+  border-color: var(--primary);
+  box-shadow: 2px 2px 0 rgba(255, 127, 80, 0.15);
+}
+
+.history-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-prompt {
+  margin: 0 0 6px 0;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  word-break: break-word;
+  font-family: Georgia, serif;
+}
+
+.history-time {
+  display: inline-block;
+  color: var(--text-soft);
+  font-size: 0.75rem;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.btn-remove-history {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--danger);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: grid;
+  place-items: center;
+}
+
+.btn-remove-history:hover {
+  color: #a61919;
+  transform: scale(1.2);
 }
