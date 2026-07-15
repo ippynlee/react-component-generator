@@ -18,7 +18,7 @@ function App() {
     anthropic: false,
     google: false,
   });
-  const { components, isLoading, error, generate, removeComponent, clearAll } =
+  const { components, history, isLoading, error, generate, removeComponent, clearAll, removeHistory, clearHistory } =
     useComponentGenerator();
 
   useEffect(() => {
@@ -125,6 +125,44 @@ function App() {
         <div className="error-banner">
           <p>{error}</p>
         </div>
+      )}
+
+      {history.length > 0 && (
+        <section className="history-panel">
+          <div className="history-header">
+            <div>
+              <span className="panel-kicker">History</span>
+              <h2>생성 히스토리</h2>
+            </div>
+            <button className="btn-clear-history" onClick={clearHistory}>
+              히스토리 삭제
+            </button>
+          </div>
+          <div className="history-list">
+            {history.map((item) => (
+              <div key={item.id} className="history-item">
+                <div className="history-content">
+                  <p className="history-prompt">{item.prompt}</p>
+                  <span className="history-time">
+                    {new Date(item.timestamp).toLocaleString('ko-KR', {
+                      month: 'numeric',
+                      day: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </span>
+                </div>
+                <button
+                  className="btn-remove-history"
+                  onClick={() => removeHistory(item.id)}
+                  aria-label="히스토리 항목 삭제"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       <section className="results-section">
