@@ -1,0 +1,53 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --background: #f5f0e8;
+  --foreground: #2d1b0f;
+  --retro-cream: #fffdfb;
+  --retro-coral: #ff7f50;
+  --retro-purple: #5b3fa0;
+  --retro-cyan: #00d4ff;
+  --retro-brown: #2d1b0f;
+}
+
+body {
+  font-family:
+    Georgia, 'Charter', serif;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(93, 63, 160, 0.02),
+      rgba(93, 63, 160, 0.02) 1px,
+      transparent 1px,
+      transparent 30px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(93, 63, 160, 0.02),
+      rgba(93, 63, 160, 0.02) 1px,
+      transparent 1px,
+      transparent 30px
+    ),
+    var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
