@@ -817,10 +817,10 @@
   margin: 0 0 28px 0;
   padding: 20px 24px;
   background: var(--surface);
-  border: 2px solid var(--line-strong);
+  border: 3px solid var(--text);
   border-radius: 0;
   box-shadow:
-    4px 4px 0 rgba(45, 27, 15, 0.2),
+    4px 4px 0 rgba(45, 27, 15, 0.25),
     -1px -1px 0 rgba(255, 255, 255, 0.5) inset;
 }
 
@@ -836,7 +836,7 @@
   color: var(--primary);
   font-size: 1.2rem;
   font-family: 'Courier New', Courier, monospace;
-  font-weight: 700;
+  font-weight: 900;
 }
 
 .btn-clear-history {
@@ -895,11 +895,12 @@
 
 .history-prompt {
   margin: 0 0 6px 0;
-  color: var(--text);
+  color: var(--primary);
   font-size: 0.9rem;
   line-height: 1.4;
   word-break: break-word;
-  font-family: Georgia, serif;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
 }
 
 .history-time {

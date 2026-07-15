@@ -1,8 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import type { GeneratedComponent, Provider, ComponentHistory } from '../types';
-
-const STORAGE_KEY = 'rcg-component-history';
-const MAX_HISTORY = 50;
+import { createStorageAdapter, type StorageAdapter } from '../lib/storage';
 
 interface UseComponentGeneratorReturn {
   components: GeneratedComponent[];
@@ -16,55 +14,44 @@ interface UseComponentGeneratorReturn {
   clearHistory: () => void;
 }
 
-const loadHistoryFromStorage = (): ComponentHistory[] => {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
-  } catch {
-    return [];
-  }
-};
-
-const saveHistoryToStorage = (history: ComponentHistory[]): void => {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-  } catch {
-    console.error('Failed to save history to localStorage');
-  }
-};
-
-const addToHistory = (id: string, prompt: string): void => {
-  const history = loadHistoryFromStorage();
-  const newEntry: ComponentHistory = {
-    id,
-    prompt,
-    timestamp: Date.now(),
-  };
-
-  const updated = [newEntry, ...history].slice(0, MAX_HISTORY);
-  saveHistoryToStorage(updated);
-};
-
-const removeFromHistory = (id: string): void => {
-  const history = loadHistoryFromStorage();
-  const updated = history.filter((item) => item.id !== id);
-  saveHistoryToStorage(updated);
-};
-
-const clearHistoryStorage = (): void => {
-  localStorage.removeItem(STORAGE_KEY);
-};
-
-export function useComponentGenerator(): UseComponentGeneratorReturn {
+export function useComponentGenerator(storageAdapter?: StorageAdapter): UseComponentGeneratorReturn {
   const [components, setComponents] = useState<GeneratedComponent[]>([]);
   const [history, setHistory] = useState<ComponentHistory[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const storage = storageAdapter ?? createStorageAdapter();
+
   useEffect(() => {
-    const loadedHistory = loadHistoryFromStorage();
+    const loadedHistory = storage.load();
     setHistory(loadedHistory);
-  }, []);
+  }, [storage]);
+
+  const addToHistory = useCallback((id: string, prompt: string): void => {
+    setHistory((prevHistory) => {
+      const newEntry: ComponentHistory = {
+        id,
+        prompt,
+        timestamp: Date.now(),
+      };
+      const updated = [newEntry, ...prevHistory];
+      storage.save(updated);
+      return updated;
+    });
+  }, [storage]);
+
+  const removeHistoryItem = useCallback((id: string): void => {
+    setHistory((prevHistory) => {
+      const updated = prevHistory.filter((item) => item.id !== id);
+      storage.save(updated);
+      return updated;
+    });
+  }, [storage]);
+
+  const clearHistoryStorage = useCallback((): void => {
+    storage.clear();
+    setHistory([]);
+  }, [storage]);
 
   const generate = useCallback(async (prompt: string, apiKey: string | undefined, provider: Provider) => {
     setIsLoading(true);
@@ -91,38 +78,23 @@ export function useComponentGenerator(): UseComponentGeneratorReturn {
       };
 
       setComponents((prev) => [newComponent, ...prev]);
-
       addToHistory(newComponent.id, prompt);
-      setHistory(loadHistoryFromStorage());
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Unknown error';
       setError(message);
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [addToHistory]);
 
   const removeComponent = useCallback((id: string) => {
     setComponents((prev) => prev.filter((c) => c.id !== id));
-    removeFromHistory(id);
-    setHistory(loadHistoryFromStorage());
-  }, []);
+    removeHistoryItem(id);
+  }, [removeHistoryItem]);
 
   const clearAll = useCallback(() => {
     setComponents([]);
-    clearHistoryStorage();
-    setHistory([]);
   }, []);
 
-  const removeHistory = useCallback((id: string) => {
-    removeFromHistory(id);
-    setHistory(loadHistoryFromStorage());
-  }, []);
-
-  const clearHistory = useCallback(() => {
-    clearHistoryStorage();
-    setHistory([]);
-  }, []);
-
-  return { components, history, isLoading, error, generate, removeComponent, clearAll, removeHistory, clearHistory };
+  return { components, history, isLoading, error, generate, removeComponent, clearAll, removeHistory: removeHistoryItem, clearHistory: clearHistoryStorage };
 }
